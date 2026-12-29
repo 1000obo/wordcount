@@ -1,0 +1,233 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://fonts/BricolageGrotesque-Medium.ttf" id="m"]
+[ext_resource type="FontFile" path="res://fonts/BricolageGrotesque-ExtraBold.ttf" id="b"]
+
+[sub_resource type="StyleBoxFlat" id="Key_n"]
+bg_color = Color(1.000, 0.980, 0.878, 1)
+border_color = Color(0.737, 0.510, 0.000, 1)
+border_width_bottom = 5
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_top = 0.0
+content_margin_left = 4.0
+content_margin_right = 4.0
+content_margin_top = 0.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="Key_p"]
+bg_color = Color(1.000, 0.980, 0.878, 1)
+border_color = Color(0.737, 0.510, 0.000, 1)
+border_width_bottom = 1
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_top = -4.0
+content_margin_left = 4.0
+content_margin_right = 4.0
+content_margin_top = 4.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="EnterKey_n"]
+bg_color = Color(0.169, 0.125, 0.020, 1)
+border_color = Color(0.059, 0.043, 0.000, 1)
+border_width_bottom = 5
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_top = 0.0
+content_margin_left = 4.0
+content_margin_right = 4.0
+content_margin_top = 0.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="EnterKey_p"]
+bg_color = Color(0.169, 0.125, 0.020, 1)
+border_color = Color(0.059, 0.043, 0.000, 1)
+border_width_bottom = 1
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_top = -4.0
+content_margin_left = 4.0
+content_margin_right = 4.0
+content_margin_top = 4.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="Accent_n"]
+bg_color = Color(0.169, 0.125, 0.020, 1)
+border_color = Color(0.059, 0.043, 0.000, 1)
+border_width_bottom = 6
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+expand_margin_top = 0.0
+content_margin_left = 4.0
+content_margin_right = 4.0
+content_margin_top = 0.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="Accent_p"]
+bg_color = Color(0.169, 0.125, 0.020, 1)
+border_color = Color(0.059, 0.043, 0.000, 1)
+border_width_bottom = 1
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+expand_margin_top = -5.0
+content_margin_left = 4.0
+content_margin_right = 4.0
+content_margin_top = 5.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="Dark_n"]
+bg_color = Color(0.169, 0.125, 0.020, 1)
+border_color = Color(0.059, 0.043, 0.000, 1)
+border_width_bottom = 6
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+expand_margin_top = 0.0
+content_margin_left = 4.0
+content_margin_right = 4.0
+content_margin_top = 0.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="Dark_p"]
+bg_color = Color(0.169, 0.125, 0.020, 1)
+border_color = Color(0.059, 0.043, 0.000, 1)
+border_width_bottom = 1
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+expand_margin_top = -5.0
+content_margin_left = 4.0
+content_margin_right = 4.0
+content_margin_top = 5.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="Quiet_n"]
+bg_color = Color(1.000, 0.922, 0.651, 1)
+border_color = Color(0.769, 0.541, 0.000, 1)
+border_width_bottom = 5
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+expand_margin_top = 0.0
+content_margin_left = 4.0
+content_margin_right = 4.0
+content_margin_top = 0.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="Quiet_p"]
+bg_color = Color(1.000, 0.922, 0.651, 1)
+border_color = Color(0.769, 0.541, 0.000, 1)
+border_width_bottom = 1
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+expand_margin_top = -4.0
+content_margin_left = 4.0
+content_margin_right = 4.0
+content_margin_top = 4.0
+content_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="kb"]
+bg_color = Color(0.949, 0.694, 0.039, 1)
+
+[sub_resource type="StyleBoxFlat" id="win"]
+bg_color = Color(1.000, 0.980, 0.878, 1)
+
+[sub_resource type="StyleBoxEmpty" id="none"]
+
+[resource]
+default_font = ExtResource("m")
+default_font_size = 19
+Label/colors/font_color = Color(0.169, 0.125, 0.020, 1)
+Button/styles/focus = SubResource("none")
+Key/base_type = &"Button"
+Key/colors/font_color = Color(0.169, 0.125, 0.020, 1)
+Key/colors/font_hover_color = Color(0.169, 0.125, 0.020, 1)
+Key/colors/font_pressed_color = Color(0.169, 0.125, 0.020, 1)
+Key/colors/font_hover_pressed_color = Color(0.169, 0.125, 0.020, 1)
+Key/colors/font_focus_color = Color(0.169, 0.125, 0.020, 1)
+Key/font_sizes/font_size = 19
+Key/fonts/font = ExtResource("b")
+Key/constants/icon_max_width = 24
+Key/styles/normal = SubResource("Key_n")
+Key/styles/hover = SubResource("Key_n")
+Key/styles/pressed = SubResource("Key_p")
+Key/styles/hover_pressed = SubResource("Key_p")
+Key/styles/disabled = SubResource("Key_n")
+EnterKey/base_type = &"Button"
+EnterKey/colors/font_color = Color(1.000, 0.816, 0.137, 1)
+EnterKey/colors/font_hover_color = Color(1.000, 0.816, 0.137, 1)
+EnterKey/colors/font_pressed_color = Color(1.000, 0.816, 0.137, 1)
+EnterKey/colors/font_hover_pressed_color = Color(1.000, 0.816, 0.137, 1)
+EnterKey/colors/font_focus_color = Color(1.000, 0.816, 0.137, 1)
+EnterKey/font_sizes/font_size = 16
+EnterKey/fonts/font = ExtResource("b")
+EnterKey/constants/icon_max_width = 24
+EnterKey/styles/normal = SubResource("EnterKey_n")
+EnterKey/styles/hover = SubResource("EnterKey_n")
+EnterKey/styles/pressed = SubResource("EnterKey_p")
+EnterKey/styles/hover_pressed = SubResource("EnterKey_p")
+EnterKey/styles/disabled = SubResource("EnterKey_n")
+Accent/base_type = &"Button"
+Accent/colors/font_color = Color(1.000, 0.816, 0.137, 1)
+Accent/colors/font_hover_color = Color(1.000, 0.816, 0.137, 1)
+Accent/colors/font_pressed_color = Color(1.000, 0.816, 0.137, 1)
+Accent/colors/font_hover_pressed_color = Color(1.000, 0.816, 0.137, 1)
+Accent/colors/font_focus_color = Color(1.000, 0.816, 0.137, 1)
+Accent/font_sizes/font_size = 21
+Accent/fonts/font = ExtResource("b")
+Accent/constants/icon_max_width = 24
+Accent/styles/normal = SubResource("Accent_n")
+Accent/styles/hover = SubResource("Accent_n")
+Accent/styles/pressed = SubResource("Accent_p")
+Accent/styles/hover_pressed = SubResource("Accent_p")
+Accent/styles/disabled = SubResource("Accent_n")
+Dark/base_type = &"Button"
+Dark/colors/font_color = Color(1.000, 0.816, 0.137, 1)
+Dark/colors/font_hover_color = Color(1.000, 0.816, 0.137, 1)
+Dark/colors/font_pressed_color = Color(1.000, 0.816, 0.137, 1)
+Dark/colors/font_hover_pressed_color = Color(1.000, 0.816, 0.137, 1)
+Dark/colors/font_focus_color = Color(1.000, 0.816, 0.137, 1)
+Dark/font_sizes/font_size = 20
+Dark/fonts/font = ExtResource("b")
+Dark/constants/icon_max_width = 24
+Dark/styles/normal = SubResource("Dark_n")
+Dark/styles/hover = SubResource("Dark_n")
+Dark/styles/pressed = SubResource("Dark_p")
+Dark/styles/hover_pressed = SubResource("Dark_p")
+Dark/styles/disabled = SubResource("Dark_n")
+Quiet/base_type = &"Button"
+Quiet/colors/font_disabled_color = Color(0.169, 0.125, 0.020, 0.45)
+Quiet/colors/font_color = Color(0.169, 0.125, 0.020, 1)
+Quiet/colors/font_hover_color = Color(0.169, 0.125, 0.020, 1)
+Quiet/colors/font_pressed_color = Color(0.169, 0.125, 0.020, 1)
+Quiet/colors/font_hover_pressed_color = Color(0.169, 0.125, 0.020, 1)
+Quiet/colors/font_focus_color = Color(0.169, 0.125, 0.020, 1)
+Quiet/font_sizes/font_size = 16
+Quiet/fonts/font = ExtResource("b")
+Quiet/constants/icon_max_width = 24
+Quiet/styles/normal = SubResource("Quiet_n")
+Quiet/styles/hover = SubResource("Quiet_n")
+Quiet/styles/pressed = SubResource("Quiet_p")
+Quiet/styles/hover_pressed = SubResource("Quiet_p")
+Quiet/styles/disabled = SubResource("Quiet_n")
+KeyboardPanel/base_type = &"PanelContainer"
+KeyboardPanel/styles/panel = SubResource("kb")
+WinPanel/base_type = &"PanelContainer"
+WinPanel/styles/panel = SubResource("win")

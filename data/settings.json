@@ -1,0 +1,39 @@
+{
+	"pass_score": 22,
+	"log_rejected": true,
+	"starting_words": [
+		"river", "bread", "fruit", "beach", "sheep", "pants", "water", "light", "paint",
+		"ghost", "witch", "heart", "laugh", "grass", "earth", "wheel", "tiger", "cloud",
+		"tooth", "young", "mouth", "glass", "catch", "cards", "sport", "shoes", "motor",
+		"flash", "trail", "wings", "craft", "robot", "baker", "beats", "salad", "cliff",
+		"skull", "brass", "poker", "skirt", "chess", "straw", "thumb", "pilot", "lunch",
+		"dream", "night", "smile", "music", "horse", "piano", "sugar", "stone", "house",
+		"storm",
+		"forest", "spring", "street", "market", "coffee", "cheese", "island", "desert", "window",
+		"pillow", "jacket", "pencil", "letter", "picnic", "tennis", "farmer", "rocket", "guitar",
+		"dinner", "flower", "butter", "border", "yellow", "hearts", "shadow", "toilet", "summit",
+		"knight", "bullet", "tunnel", "wallet", "basket", "bucket", "ballet", "wizard", "garlic",
+		"helmet", "circus", "canvas", "arctic", "closet", "ticket", "dollar", "finger", "tigers",
+		"doctor", "garden", "summer", "school", "silver", "winter", "planet", "pirate", "family",
+		"friend",
+		"thunder", "present", "chicken", "kitchen", "picture", "science", "airport", "bedroom", "soldier",
+		"crystal", "cricket", "blanket", "rainbow", "bowling", "goddess", "lighter", "costume", "journal",
+		"cabinet", "fighter", "leather", "trailer", "stomach", "glasses", "warrior", "captain", "morning",
+		"computer", "internet", "aircraft", "shoulder", "engineer", "darkness", "prisoner", "password", "passport",
+		"elevator", "keyboard", "sunshine", "workshop", "frontier", "romantic", "mountain", "laughter", "basement",
+		"hospital",
+		"professor", "adventure", "detective", "orchestra", "newspaper", "messenger", "warehouse", "companion", "inspector",
+		"insurance", "therapist", "astronaut", "delicious", "chocolate", "butterfly",
+		"leadership", "ambassador", "journalism", "politician", "atmosphere", "specialist", "healthcare", "restaurant", "basketball",
+		"university"
+	],
+	"extra_links": {
+		"beach": ["heat"],
+		"chess": ["club", "mate", "move"],
+		"road": ["dip", "dig"],
+		"smile": ["evil"],
+		"trip": ["pal"],
+		"wasps": ["slap"],
+		"witch": ["hunt"]
+	}
+}

@@ -1,0 +1,361 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="main"]
+[ext_resource type="Script" path="res://scripts/board.gd" id="board"]
+[ext_resource type="Script" path="res://scripts/meter.gd" id="meter"]
+[ext_resource type="FontFile" path="res://fonts/BricolageGrotesque-ExtraBold.ttf" id="bold"]
+[ext_resource type="Theme" path="res://theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://art/back.svg" id="back"]
+[ext_resource type="Texture2D" path="res://art/star.png" id="star"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1.000, 0.816, 0.137, 1)
+
+[node name="StartScreen" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 64
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 32
+
+[node name="Column" type="VBoxContainer" parent="StartScreen"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="StartScreen/Column"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 60
+theme_override_constants/line_spacing = -20
+text = "WordCount"
+
+[node name="Subtitle" type="Label" parent="StartScreen/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.361, 0.271, 0.000, 1)
+text = "Go from a long word down to 3 letters."
+autowrap_mode = 2
+
+[node name="Example" type="Control" parent="StartScreen/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("board")
+
+[node name="Rules" type="Label" parent="StartScreen/Column"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_constants/line_spacing = 9
+text = "Use one letter less than the word above, stay close in meaning, and start with its last letter for a gold star."
+autowrap_mode = 2
+
+[node name="PlayButton" type="Button" parent="StartScreen/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"Accent"
+text = "Play"
+
+[node name="CopyLogButton" type="Button" parent="StartScreen/Column"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 53)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"Quiet"
+text = "Copy rejected guesses"
+
+[node name="GameScreen" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="MarginContainer" parent="GameScreen"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 0
+
+[node name="Row" type="HBoxContainer" parent="GameScreen/Header"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HomeButton" type="Button" parent="GameScreen/Header/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 53)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Home"
+theme_override_constants/icon_max_width = 24
+flat = true
+icon = ExtResource("back")
+icon_alignment = 1
+
+[node name="Stars" type="HBoxContainer" parent="GameScreen/Header/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Picture" type="TextureRect" parent="GameScreen/Header/Row/Stars"]
+texture_filter = 4
+custom_minimum_size = Vector2(24, 26)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StarCount" type="Label" parent="GameScreen/Header/Row/Stars"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 21
+text = "0"
+vertical_alignment = 1
+
+[node name="HintButton" type="Button" parent="GameScreen/Header/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 53)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"Quiet"
+text = "Hint (3)"
+
+[node name="NewWordButton" type="Button" parent="GameScreen/Header/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 53)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"Quiet"
+text = "New word"
+
+[node name="Board" type="Control" parent="GameScreen"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("board")
+
+[node name="Info" type="MarginContainer" parent="GameScreen"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 104)
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="Column" type="VBoxContainer" parent="GameScreen/Info"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Message" type="Label" parent="GameScreen/Info/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BonusText" type="Label" parent="GameScreen/Info/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.459, 0.275, 0.000, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="MeterRow" type="HBoxContainer" parent="GameScreen/Info/Column"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Far" type="Label" parent="GameScreen/Info/Column/MeterRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.361, 0.271, 0.000, 1)
+theme_override_font_sizes/font_size = 14
+text = "Far"
+
+[node name="Meter" type="Control" parent="GameScreen/Info/Column/MeterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("meter")
+
+[node name="Close" type="Label" parent="GameScreen/Info/Column/MeterRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.361, 0.271, 0.000, 1)
+theme_override_font_sizes/font_size = 14
+text = "Close"
+
+[node name="Keyboard" type="PanelContainer" parent="GameScreen"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"KeyboardPanel"
+
+[node name="KeyMargin" type="MarginContainer" parent="GameScreen/Keyboard"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 24
+
+[node name="KeyRows" type="VBoxContainer" parent="GameScreen/Keyboard/KeyMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Top" type="HBoxContainer" parent="GameScreen/Keyboard/KeyMargin/KeyRows"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Middle" type="HBoxContainer" parent="GameScreen/Keyboard/KeyMargin/KeyRows"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Bottom" type="HBoxContainer" parent="GameScreen/Keyboard/KeyMargin/KeyRows"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="WinPanel" type="PanelContainer" parent="GameScreen"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"WinPanel"
+
+[node name="WinMargin" type="MarginContainer" parent="GameScreen/WinPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 32
+
+[node name="Column" type="VBoxContainer" parent="GameScreen/WinPanel/WinMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="WinTitle" type="Label" parent="GameScreen/WinPanel/WinMargin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.169, 0.125, 0.020, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 44
+text = "3 stars"
+horizontal_alignment = 1
+
+[node name="StarRow" type="HBoxContainer" parent="GameScreen/WinPanel/WinMargin/Column"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Star1" type="VBoxContainer" parent="GameScreen/WinPanel/WinMargin/Column/StarRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Picture" type="TextureRect" parent="GameScreen/WinPanel/WinMargin/Column/StarRow/Star1"]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+texture = ExtResource("star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="GameScreen/WinPanel/WinMargin/Column/StarRow/Star1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.169, 0.125, 0.020, 1)
+theme_override_font_sizes/font_size = 15
+text = "Finished"
+horizontal_alignment = 1
+
+[node name="Star2" type="VBoxContainer" parent="GameScreen/WinPanel/WinMargin/Column/StarRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Picture" type="TextureRect" parent="GameScreen/WinPanel/WinMargin/Column/StarRow/Star2"]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+texture = ExtResource("star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="GameScreen/WinPanel/WinMargin/Column/StarRow/Star2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.169, 0.125, 0.020, 1)
+theme_override_font_sizes/font_size = 15
+text = "No hints"
+horizontal_alignment = 1
+
+[node name="Star3" type="VBoxContainer" parent="GameScreen/WinPanel/WinMargin/Column/StarRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Picture" type="TextureRect" parent="GameScreen/WinPanel/WinMargin/Column/StarRow/Star3"]
+texture_filter = 4
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+texture = ExtResource("star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Caption" type="Label" parent="GameScreen/WinPanel/WinMargin/Column/StarRow/Star3"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.169, 0.125, 0.020, 1)
+theme_override_font_sizes/font_size = 15
+text = "Gold link"
+horizontal_alignment = 1
+
+[node name="WinText" type="Label" parent="GameScreen/WinPanel/WinMargin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.169, 0.125, 0.020, 1)
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 2
+horizontal_alignment = 1
+
+[node name="NextButton" type="Button" parent="GameScreen/WinPanel/WinMargin/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"Dark"
+text = "Next word"
