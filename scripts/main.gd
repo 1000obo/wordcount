@@ -1,26 +1,28 @@
 extends Control
 ## Connects the screens, the keyboard and the rules.
 
-const MAX_HINTS := 3
-const SAVE_PATH := "user://progress.json"
 const STAR := preload("res://art/star.png")
 const STAR_EMPTY := preload("res://art/star_empty.png")
 const KEY_ROWS := ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
 
 var rules := WordRules.new()
+var progress := Progress.new()
 var reject_log: RejectLog
 var chain: Array[String] = []
 var typed := ""
 var playing := false
-var gold_links := 0         # made in this round
-var gold_possible := false  # whether this round offered any
+var chapter := 0
+var level := 0
+var gold_links := 0  # made in this round
 var hints_used := 0
-var hints_left := MAX_HINTS  # carried over between rounds
-var total_stars := 0
-var _queue: Array = []
+var hinted_word := ""  # a word from an earlier hint that was played in this round
 
 @onready var start_screen: Control = %StartScreen
+@onready var map_screen: Control = %MapScreen
+@onready var map: LevelMap = %LevelMap
+@onready var map_scroll: ScrollContainer = %MapScroll
 @onready var game_screen: Control = %GameScreen
+@onready var level_text: Label = %LevelText
 @onready var board: Board = %Board
 @onready var message: Label = %Message
 @onready var bonus_text: Label = %BonusText
@@ -36,51 +38,81 @@ var _queue: Array = []
 
 
 func _ready() -> void:
-	_load_progress()
 	_build_keyboard()
 	_fit_safe_area()
-	%PlayButton.pressed.connect(new_game)
-	%NewWordButton.pressed.connect(new_game)
-	%NextButton.pressed.connect(new_game)
+	%PlayButton.pressed.connect(show_map)
+	%MapBackButton.pressed.connect(go_home)
+	map.level_chosen.connect(start_level)
+	%RestartButton.pressed.connect(restart)
+	%NextButton.pressed.connect(next_level)
+	%LevelsButton.pressed.connect(show_map)
 	if rules.log_rejected:
 		reject_log = RejectLog.new()
 	copy_button.pressed.connect(_copy_log)
 	hint_button.pressed.connect(use_hint)
-	%HomeButton.pressed.connect(go_home)
+	%HomeButton.pressed.connect(show_map)
 	%Example.setup(4)
 	%Example.display(["soup", "pot"] as Array[String], "")
+	chapter = progress.last_open_chapter()
 	go_home()
 
 
 func go_home() -> void:
-	playing = false
-	game_screen.hide()
+	_show_screen(start_screen)
 	copy_button.visible = reject_log != null and reject_log.size() > 0
 	if copy_button.visible:
 		copy_button.text = "Copy rejected guesses (%d)" % reject_log.size()
-	start_screen.show()
 
 
-## Starts a round. Leave the word empty to get the next one from the list.
-func new_game(word := "") -> void:
-	if word.is_empty():
-		if _queue.is_empty():
-			_queue = rules.starting_words.duplicate()
-			_queue.shuffle()
-		word = _queue.pop_back()
-	chain = [word]
+func show_map() -> void:
+	progress.give_daily_hint()
+	map.show_progress(progress)
+	%MapStarCount.text = str(progress.total_stars())
+	_show_screen(map_screen)
+	await get_tree().process_frame  # The list needs a frame to work out its size.
+	if map.get_child_count() > chapter:
+		map_scroll.scroll_vertical = int(map.get_child(chapter).position.y)
+
+
+func start_level(new_chapter: int, new_level: int) -> void:
+	chapter = new_chapter
+	level = new_level
+	restart()
+
+
+func restart() -> void:
+	chain = [_level_word()]
 	gold_links = 0
-	gold_possible = false
 	hints_used = 0
+	hinted_word = ""
 	typed = ""
+	_show_screen(game_screen)
 	playing = true
-	start_screen.hide()
-	game_screen.show()
 	win_panel.hide()
 	keyboard.show()
 	info.show()
-	board.setup(word.length())
+	board.setup(chain[0].length())
 	_refresh()
+
+
+## Goes on to the next level, or to the map if the next chapter is still locked.
+func next_level() -> void:
+	if level + 1 < progress.chapters[chapter].words.size():
+		start_level(chapter, level + 1)
+	elif chapter + 1 < progress.chapters.size() and progress.is_open(chapter + 1):
+		start_level(chapter + 1, 0)
+	else:
+		show_map()
+
+
+func _level_word() -> String:
+	return progress.chapters[chapter].words[level]
+
+
+func _show_screen(screen: Control) -> void:
+	playing = false
+	for other: Control in [start_screen, map_screen, game_screen]:
+		other.visible = other == screen
 
 
 func type_letter(letter: String) -> void:
@@ -97,16 +129,18 @@ func erase_letter() -> void:
 
 ## Reveals the next letter, and clears any typed letters that lead nowhere.
 func use_hint() -> void:
-	if not playing or hints_left == 0:
+	if not playing or progress.hints == 0:
 		return
-	var hinted := rules.hint(chain[-1], typed)
-	if hinted == typed:
+	var word := rules.hint_word(chain[-1], typed)
+	if word == typed:
 		_refresh("This word works. Press Enter.")  # Doesn't cost a hint.
 		return
-	hints_left -= 1
+	progress.spend_hint(_level_word(), word)
 	hints_used += 1
-	_save_progress()
-	typed = hinted
+	var same := 0
+	while same < typed.length() and typed[same] == word[same]:
+		same += 1
+	typed = word.left(same + 1)
 	_refresh()
 
 
@@ -121,29 +155,31 @@ func submit() -> void:
 		_refresh(result.message, result.score)
 		board.shake_row(chain.size())
 		return
-	if rules.count_bonus_words(chain[-1]) > 0:
-		gold_possible = true
 	if rules.has_bonus(chain[-1], guess):
 		gold_links += 1
 	chain.append(guess)
 	typed = ""
+	var notice := ""
+	if hints_used == 0 and not hinted_word and progress.was_hinted(_level_word(), guess):
+		hinted_word = guess
+		if progress.stars(_level_word()) < Progress.STARS_PER_LEVEL:
+			notice = "%s was a hint, so you won't get the \"No hints\" star this time." % guess.to_upper()
 	if guess.length() == WordRules.FINAL_LENGTH:
 		_win()
 	else:
-		_refresh()
+		_refresh(notice)
 
 
-## One star each for finishing, using no hints, and making a gold link.
-## Every star gives back one hint, up to MAX_HINTS.
+## One star each for finishing, using no hints, and reaching the level's gold target.
 func _win() -> void:
 	playing = false
-	var no_hints := hints_used == 0
-	var gold := gold_links > 0 or not gold_possible
+	var target: int = progress.chapters[chapter].gold
+	var no_hints := hints_used == 0 and not hinted_word
+	var gold := gold_links >= target
 	var earned := 1 + int(no_hints) + int(gold)
-	var refilled := mini(earned, MAX_HINTS - hints_left)
-	hints_left += refilled
-	total_stars += earned
-	_save_progress()
+	var chapter_was_open := _next_chapter_open()
+	var hints_before := progress.hints
+	var new_stars := progress.finish(_level_word(), earned)
 
 	board.display(chain, "")
 	board.celebrate()
@@ -153,12 +189,18 @@ func _win() -> void:
 	message.text = "You made it!"
 	%WinTitle.text = "%d %s" % [earned, "star" if earned == 1 else "stars"]
 	_show_star(%Star1, true, "Finished")
-	_show_star(%Star2, no_hints, "No hints")
-	_show_star(%Star3, gold, "Gold link" if gold_links > 0 or gold_possible else "No gold needed")
-	if refilled > 0:
+	_show_star(%Star2, no_hints, "%s was a hint" % hinted_word.to_upper() if hinted_word else "No hints")
+	_show_star(%Star3, gold, "Gold %d/%d" % [mini(gold_links, target), target])
+	var refilled := progress.hints - hints_before
+	if _next_chapter_open() and not chapter_was_open:
+		win_text.text = "Chapter %d is open!" % (chapter + 2)
+	elif refilled > 0:
 		win_text.text = "You got %d %s back." % [refilled, "hint" if refilled == 1 else "hints"]
-	else:
+	elif new_stars > 0:
 		win_text.text = "Your hints are full."
+	else:
+		win_text.text = "Your best here is %d %s." % [
+			progress.stars(_level_word()), "star" if progress.stars(_level_word()) == 1 else "stars"]
 
 	var finished := chain
 	await get_tree().create_timer(1.0).timeout
@@ -167,6 +209,10 @@ func _win() -> void:
 		keyboard.hide()
 		win_panel.show()
 		_pop_stars()
+
+
+func _next_chapter_open() -> bool:
+	return chapter + 1 < progress.chapters.size() and progress.is_open(chapter + 1)
 
 
 func _show_star(slot: Control, earned: bool, caption: String) -> void:
@@ -201,30 +247,18 @@ func _refresh(text := "", score := -1) -> void:
 		meter.show_score(score, rules.pass_score)
 
 
-func _load_progress() -> void:
-	if not FileAccess.file_exists(SAVE_PATH):
-		return
-	var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
-	if saved is Dictionary:
-		total_stars = int(saved.get("stars", 0))
-		hints_left = clampi(int(saved.get("hints", MAX_HINTS)), 0, MAX_HINTS)
-
-
-func _save_progress() -> void:
-	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if file:
-		file.store_string(JSON.stringify({ stars = total_stars, hints = hints_left }))
-
-
 func _copy_log() -> void:
 	DisplayServer.clipboard_set(reject_log.as_text())
 	copy_button.text = "Copied. Paste it in a message."
 
 
 func _update_header() -> void:
-	star_count.text = str(total_stars)
-	hint_button.text = "Hint (%d)" % hints_left
-	hint_button.disabled = not playing or hints_left == 0
+	var target: int = progress.chapters[chapter].gold
+	level_text.text = "Level %d-%d  ·  Gold links %d/%d" % [
+		chapter + 1, level + 1, mini(gold_links, target), target]
+	star_count.text = str(progress.total_stars())
+	hint_button.text = "Hint (%d)" % progress.hints
+	hint_button.disabled = not playing or progress.hints == 0
 
 
 func _build_keyboard() -> void:
@@ -234,7 +268,13 @@ func _build_keyboard() -> void:
 			var key := _make_key(letter.to_upper(), type_letter.bind(letter))
 			key.size_flags_horizontal = SIZE_EXPAND_FILL
 			row.add_child(key)
+	# Enter on the left and delete on the right, on either side of the last row.
 	var last_row: HBoxContainer = %KeyRows.get_child(KEY_ROWS.size() - 1)
+	var enter := _make_key("Enter", submit)
+	enter.theme_type_variation = "EnterKey"
+	enter.custom_minimum_size.x = 62
+	last_row.add_child(enter)
+	last_row.move_child(enter, 0)
 	var erase := _make_key("", erase_letter)
 	erase.icon = preload("res://art/erase.svg")
 	erase.expand_icon = true
@@ -242,11 +282,6 @@ func _build_keyboard() -> void:
 	erase.custom_minimum_size.x = 48
 	erase.tooltip_text = "Delete letter"
 	last_row.add_child(erase)
-	last_row.move_child(erase, 0)
-	var enter := _make_key("Enter", submit)
-	enter.theme_type_variation = "EnterKey"
-	enter.custom_minimum_size.x = 62
-	last_row.add_child(enter)
 
 
 func _make_key(text: String, action: Callable) -> Button:
@@ -268,9 +303,9 @@ func _fit_safe_area() -> void:
 	var ratio := get_viewport_rect().size.y / window.y
 	var top := int(safe.position.y * ratio)
 	var bottom := int(maxf(0, window.y - safe.end.y) * ratio)
-	for node: MarginContainer in [%StartScreen, %Header]:
+	for node: MarginContainer in [%StartScreen, %MapHeader, %Header]:
 		node.add_theme_constant_override("margin_top", node.get_theme_constant("margin_top") + top)
-	for node: MarginContainer in [%StartScreen, %KeyMargin, %WinMargin]:
+	for node: MarginContainer in [%StartScreen, %MapMargin, %KeyMargin, %WinMargin]:
 		node.add_theme_constant_override("margin_bottom", node.get_theme_constant("margin_bottom") + bottom)
 
 
@@ -293,6 +328,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:  # Android back button
 		if game_screen.visible:
+			show_map()
+		elif map_screen.visible:
 			go_home()
 		else:
 			get_tree().quit()

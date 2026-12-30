@@ -143,6 +143,42 @@ content_margin_right = 4.0
 content_margin_top = 4.0
 content_margin_bottom = 1.0
 
+[sub_resource type="StyleBoxFlat" id="Level_n"]
+bg_color = Color(1.000, 0.980, 0.878, 1)
+border_color = Color(0.737, 0.510, 0.000, 1)
+border_width_bottom = 5
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_top = 0.0
+content_margin_top = 2.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="Level_p"]
+bg_color = Color(1.000, 0.980, 0.878, 1)
+border_color = Color(0.737, 0.510, 0.000, 1)
+border_width_bottom = 1
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_top = -4.0
+content_margin_top = 2.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxFlat" id="Level_d"]
+bg_color = Color(0.929, 0.718, 0.047, 1)
+border_color = Color(0.929, 0.718, 0.047, 1)
+border_width_bottom = 0
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_top = 0.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+
 [sub_resource type="StyleBoxFlat" id="kb"]
 bg_color = Color(0.949, 0.694, 0.039, 1)
 
@@ -212,6 +248,19 @@ Dark/styles/hover = SubResource("Dark_n")
 Dark/styles/pressed = SubResource("Dark_p")
 Dark/styles/hover_pressed = SubResource("Dark_p")
 Dark/styles/disabled = SubResource("Dark_n")
+Level/base_type = &"Button"
+Level/colors/font_color = Color(0.169, 0.125, 0.020, 1)
+Level/colors/font_hover_color = Color(0.169, 0.125, 0.020, 1)
+Level/colors/font_pressed_color = Color(0.169, 0.125, 0.020, 1)
+Level/colors/font_hover_pressed_color = Color(0.169, 0.125, 0.020, 1)
+Level/colors/font_disabled_color = Color(0.361, 0.271, 0.000, 0.75)
+Level/font_sizes/font_size = 22
+Level/fonts/font = ExtResource("b")
+Level/styles/normal = SubResource("Level_n")
+Level/styles/hover = SubResource("Level_n")
+Level/styles/pressed = SubResource("Level_p")
+Level/styles/hover_pressed = SubResource("Level_p")
+Level/styles/disabled = SubResource("Level_d")
 Quiet/base_type = &"Button"
 Quiet/colors/font_disabled_color = Color(0.169, 0.125, 0.020, 0.45)
 Quiet/colors/font_color = Color(0.169, 0.125, 0.020, 1)

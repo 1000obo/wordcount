@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="main"]
 [ext_resource type="Script" path="res://scripts/board.gd" id="board"]
+[ext_resource type="Script" path="res://scripts/level_map.gd" id="map"]
 [ext_resource type="Script" path="res://scripts/meter.gd" id="meter"]
 [ext_resource type="FontFile" path="res://fonts/BricolageGrotesque-ExtraBold.ttf" id="bold"]
 [ext_resource type="Theme" path="res://theme.tres" id="theme"]
@@ -88,6 +89,86 @@ focus_mode = 0
 theme_type_variation = &"Quiet"
 text = "Copy rejected guesses"
 
+[node name="MapScreen" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="MapHeader" type="MarginContainer" parent="MapScreen"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+
+[node name="Row" type="HBoxContainer" parent="MapScreen/MapHeader"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MapBackButton" type="Button" parent="MapScreen/MapHeader/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 53)
+layout_mode = 2
+focus_mode = 0
+tooltip_text = "Back"
+theme_override_constants/icon_max_width = 24
+flat = true
+icon = ExtResource("back")
+icon_alignment = 1
+
+[node name="Title" type="Label" parent="MapScreen/MapHeader/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 32
+text = "Levels"
+
+[node name="Picture" type="TextureRect" parent="MapScreen/MapHeader/Row"]
+texture_filter = 4
+custom_minimum_size = Vector2(28, 30)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MapStarCount" type="Label" parent="MapScreen/MapHeader/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+text = "0"
+
+[node name="MapScroll" type="ScrollContainer" parent="MapScreen"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+scroll_deadzone = 12
+
+[node name="MapMargin" type="MarginContainer" parent="MapScreen/MapScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 32
+
+[node name="LevelMap" type="VBoxContainer" parent="MapScreen/MapScroll/MapMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 32
+script = ExtResource("map")
+
 [node name="GameScreen" type="VBoxContainer" parent="."]
 unique_name_in_owner = true
 visible = false
@@ -105,7 +186,7 @@ layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 0
+theme_override_constants/margin_bottom = 12
 
 [node name="Row" type="HBoxContainer" parent="GameScreen/Header"]
 layout_mode = 2
@@ -116,7 +197,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 53)
 layout_mode = 2
 focus_mode = 0
-tooltip_text = "Home"
+tooltip_text = "Levels"
 theme_override_constants/icon_max_width = 24
 flat = true
 icon = ExtResource("back")
@@ -153,13 +234,21 @@ focus_mode = 0
 theme_type_variation = &"Quiet"
 text = "Hint (3)"
 
-[node name="NewWordButton" type="Button" parent="GameScreen/Header/Row"]
+[node name="RestartButton" type="Button" parent="GameScreen/Header/Row"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(112, 53)
 layout_mode = 2
 focus_mode = 0
 theme_type_variation = &"Quiet"
-text = "New word"
+text = "Restart"
+
+[node name="LevelText" type="Label" parent="GameScreen"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.361, 0.271, 0.000, 1)
+theme_override_font_sizes/font_size = 16
+text = "Level 1-1"
+horizontal_alignment = 1
 
 [node name="Board" type="Control" parent="GameScreen"]
 unique_name_in_owner = true
@@ -352,10 +441,23 @@ theme_override_font_sizes/font_size = 18
 autowrap_mode = 2
 horizontal_alignment = 1
 
-[node name="NextButton" type="Button" parent="GameScreen/WinPanel/WinMargin/Column"]
+[node name="Buttons" type="HBoxContainer" parent="GameScreen/WinPanel/WinMargin/Column"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LevelsButton" type="Button" parent="GameScreen/WinPanel/WinMargin/Column/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(112, 66)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"Quiet"
+text = "Levels"
+
+[node name="NextButton" type="Button" parent="GameScreen/WinPanel/WinMargin/Column/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 66)
 layout_mode = 2
+size_flags_horizontal = 3
 focus_mode = 0
 theme_type_variation = &"Dark"
-text = "Next word"
+text = "Next level"

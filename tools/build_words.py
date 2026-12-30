@@ -20,6 +20,8 @@ from pathlib import Path
 
 import numpy as np
 
+from word_forms import same_word
+
 SUGGESTIONS = 12
 NONE = 65535
 HERE = Path(__file__).resolve().parent
@@ -41,19 +43,6 @@ vectors = np.array([found[w] for w in words])
 vectors = np.round(vectors / np.abs(vectors).max(axis=1, keepdims=True) * 127).astype(np.int8)
 unit = vectors.astype(np.float32)
 unit /= np.linalg.norm(unit, axis=1, keepdims=True)
-
-
-ENDINGS = {"", "s", "es", "d", "ed", "r", "er", "ers", "ing", "ings"}
-
-
-def same_word(longer, shorter):
-    """Keep in step with is_same_word() in scripts/word_rules.gd."""
-    shared = 0
-    while shared < len(shorter) and longer[shared] == shorter[shared]:
-        shared += 1
-    if shared == len(shorter) or (len(shorter) >= 5 and shared >= len(shorter) - 1):
-        return True
-    return shared >= 3 and longer[shared:] in ENDINGS and shorter[shared:] in ENDINGS
 
 
 by_length = {n: np.array([i for i, w in enumerate(words) if len(w) == n]) for n in range(3, 11)}

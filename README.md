@@ -3,7 +3,7 @@
 WordCount is a small word puzzle for phones, made with Godot 4. You start with a long word and work your way
 down to three letters, one related word at a time.
 
-![The start screen, a round in progress, a refused guess and the win screen](docs/screenshots.png)
+![The level map, a round in progress, a refused guess and the win screen](docs/screenshots.png)
 
 ## How to play
 
@@ -16,8 +16,25 @@ If it also starts with the last letter of the word above, the two tiles turn gol
 
 > FOREST → TREES → SNOW → WET
 
-You can earn three stars per round: one for finishing, one for not using hints, and one for making a gold link
-(you get that one anyway if no gold link was possible). Each star gives you back a hint, and you can hold up to three.
+### Levels and stars
+
+There are 100 levels in five chapters. Each level can earn three stars: one for finishing, one for not using hints, and
+one for making enough gold links.
+
+| Chapter | Starting word | Words to find | Gold links for the third star |
+|---|---|---|---|
+| 1 | 5 letters | 2 | 1 |
+| 2 | 6 letters | 3 | 1 |
+| 3 | 7 letters | 4 | 2 |
+| 4 | 8 letters | 5 | 2 |
+| 5 | 9–10 letters | 6–7 | 3 |
+
+A chapter opens once you have half of the stars from the chapters before it, so one hard word never blocks you. You can
+hold up to three hints. Every new star gives one back, and you get a free one each day. Only your best result on a level
+counts, so replaying an easy one doesn't earn anything extra.
+
+The game remembers which words its hints pointed to. If you replay a level with one of them, you don't get the "no hints"
+star, so you have to find an answer of your own.
 
 ## How the game knows two words are related
 
@@ -81,6 +98,8 @@ The other big changes also came from playing:
   about 14,000 normal words.
 - **Clearer feedback.** "Too far" became three different messages and a bar, so a near miss feels like one.
 - **Honest bonuses.** The game now only offers a gold link when one exists, and tells you how many words would work.
+- **Checked levels.** A script, `tools/build_levels.py`, searches the possible chains for every level. It makes sure each
+  gold target can be reached with common words, and puts the levels with fewer possible answers later in the chapter.
 
 ## Running it
 
@@ -93,18 +112,22 @@ The other big changes also came from playing:
 | Path | What it does |
 |---|---|
 | `main.tscn` | All the screens and their layout |
-| `scripts/main.gd` | Connects the screens, keyboard, hints, stars and saving |
+| `scripts/main.gd` | Connects the screens, the keyboard and the rounds |
+| `scripts/progress.gd` | Stars, hints, unlocking and saving |
+| `scripts/level_map.gd` | The level map |
 | `scripts/word_rules.gd` | The rules and similarity scores, kept separate from the interface |
 | `scripts/board.gd`, `scripts/tile.gd` | The rows of tiles and their animations |
 | `scripts/meter.gd` | The far-to-close bar |
 | `scripts/reject_log.gd` | Saves refused guesses for playtesting |
-| `data/settings.json` | Difficulty, starting words and extra accepted pairs |
+| `data/settings.json` | Difficulty and extra accepted pairs |
+| `data/levels.json` | The chapters, their starting words and gold targets (generated) |
 | `data/words.json` | The words and their embeddings (generated) |
 | `tools/build_words.py` | Generates `words.json` from `tools/words.txt` |
+| `tools/build_levels.py` | Generates `levels.json` from `tools/level_words.txt` |
 
 You can change the difficulty without touching the code: raise or lower `pass_score` in `data/settings.json`.
 
-To change the word list, edit `tools/words.txt` and run `tools/build_words.py` again. The setup steps are at the
+To change the word list, edit `tools/words.txt` and run `tools/build_words.py`, then `tools/build_levels.py`. The setup steps are at the
 top of the script.
 
 ## Limitations

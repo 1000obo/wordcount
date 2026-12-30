@@ -9,7 +9,6 @@ const NO_WORD := 65535
 const ENDINGS := ["", "s", "es", "d", "ed", "r", "er", "ers", "ing", "ings"]
 
 var pass_score: int
-var starting_words: Array
 var log_rejected: bool
 var _extra: Dictionary
 var _words: PackedStringArray
@@ -42,13 +41,6 @@ func _init() -> void:
 		if not _groups.has(key):
 			_groups[key] = PackedStringArray()
 		_groups[key].append(_words[i])
-
-	starting_words = settings.starting_words.filter(
-		func(word: String) -> bool:
-			var ok := word.length() > FINAL_LENGTH and knows(word) and can_finish(word)
-			if not ok:
-				push_warning("Skipped starting word without a solution: " + word)
-			return ok)
 
 
 func knows(word: String) -> bool:
@@ -84,7 +76,7 @@ func can_finish(word: String) -> bool:
 
 
 ## True for TREES and TREE, or PLAYING and PLAYED: too alike to count as a new word.
-## Keep in step with same_word() in tools/build_words.py.
+## Keep in step with same_word() in tools/word_forms.py.
 func is_same_word(longer: String, shorter: String) -> bool:
 	var shared := 0
 	while shared < shorter.length() and longer[shared] == shorter[shared]:
@@ -128,17 +120,16 @@ func check(previous: String, guess: String) -> Dictionary:
 	return { ok = true, message = "", score = score, reason = "" }
 
 
-## Returns what the player should have typed after one hint: the longest useful
-## part of "typed" plus the next letter.
-func hint(previous: String, typed: String) -> String:
-	var needed := previous.length() - 1
-	if typed.length() == needed and check(previous, typed).ok:
+## Returns the word a hint should point to: a good answer that keeps as many of the
+## typed letters as possible. Returns "typed" itself if that is already an answer.
+func hint_word(previous: String, typed: String) -> String:
+	if typed.length() == previous.length() - 1 and check(previous, typed).ok:
 		return typed
 	var options := _hint_words(previous)
-	for kept in range(mini(typed.length(), needed - 1), -1, -1):
+	for kept in range(typed.length(), -1, -1):
 		for word in options:
 			if word.begins_with(typed.left(kept)):
-				return word.left(kept + 1)
+				return word
 	return typed
 
 
